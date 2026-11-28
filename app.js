@@ -65,18 +65,38 @@
     });
   });
 
-  // Optional live check for future API endpoint
+  // Live check for Cloudflare Workers API endpoint
   btnCheckApi.addEventListener("click", async () => {
-    const url = "https://api.tungnh2-hpuni.id.vn/api/v1/health";
+    const candidates =
+      window.location.hostname === "tungnh2-hpuni.id.vn"
+        ? [
+            "https://api.tungnh2-hpuni.id.vn/api/v1/health",
+            "https://my-api.ht1632007.workers.dev/api/v1/health",
+          ]
+        : ["https://my-api.ht1632007.workers.dev/api/v1/health"];
+
     apiResult.hidden = false;
-    apiResult.textContent = "Đang kiểm tra " + url + " ...";
-    const start = performance.now();
-    try {
-      const res = await fetch(url, { mode: "cors" });
-      const ms = Math.round(performance.now() - start);
-      apiResult.textContent = `HTTP ${res.status} · ${ms} ms (${url})`;
-    } catch (_) {
-      apiResult.textContent = "Chưa kết nối được API (bình thường nếu bạn chưa triển khai Bước 3 — Cloudflare Workers).";
+    apiResult.textContent = "Đang gọi API " + candidates[0] + " ...";
+
+    for (const url of candidates) {
+      const start = performance.now();
+      try {
+        const res = await fetch(url, { mode: "cors" });
+        const ms = Math.round(performance.now() - start);
+        let detail = "";
+        try {
+          const payload = await res.json();
+          if (payload && payload.status) {
+            detail = ` · status=${payload.status}`;
+            if (payload.service) detail += ` · service=${payload.service}`;
+          }
+        } catch (_) {}
+        apiResult.textContent = `✅ HTTP ${res.status} · ${ms} ms${detail} (${url})`;
+        showToast("Kết nối API thành công (" + ms + " ms)");
+        return;
+      } catch (_) {}
     }
+
+    apiResult.textContent = "❌ Không kết nối được tới API Worker. Hãy kiểm tra lại kết nối mạng hoặc cấu hình CORS.";
   });
 })();
