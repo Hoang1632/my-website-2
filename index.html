@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Không gian số cá nhân, dự án học tập và tài nguyên web tĩnh tại tungnh2-hpuni.id.vn." />
+  <title>tungnh2-hpuni.id.vn — Không gian số cá nhân</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <div class="page">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <div>
+          <div class="brand-name">tungnh2-hpuni.id.vn</div>
+          <div class="brand-sub">Personal Web &amp; Cloud Hub</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill">
+          <span class="status-dot"></span>
+          Cloudflare Edge
+        </span>
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển giao diện Sáng/Tối">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Bento Grid -->
+    <main class="bento-grid">
+      <!-- Hero Card -->
+      <section class="card hero-card span-7">
+        <div class="hero-top">
+          <span class="chip">v1.0 · Static + Serverless Ready</span>
+          <span class="mono-tag online">● ONLINE</span>
+        </div>
+
+        <div class="hero-copy">
+          <h1>Không gian số cá nhân</h1>
+          <p>
+            Trung tâm lưu trữ website tĩnh, tài liệu học tập, kho ảnh công khai và nền tảng kết nối API cá nhân trên tên miền riêng
+            <code>tungnh2-hpuni.id.vn</code>.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#assets" class="btn btn-primary">Khám phá tài nguyên →</a>
+          <button id="btnCheckApi" type="button" class="btn btn-secondary">Kiểm tra API /health</button>
+        </div>
+        <div id="apiResult" class="api-result" hidden></div>
+      </section>
+
+      <!-- Endpoints Card -->
+      <section class="card endpoints-card span-5">
+        <div class="card-head">
+          <span class="eyebrow">ENDPOINT HỆ THỐNG</span>
+          <span class="hint">Bấm để sao chép</span>
+        </div>
+
+        <div class="endpoint-list">
+          <button type="button" class="endpoint-item" data-copy="https://tungnh2-hpuni.id.vn">
+            <span class="endpoint-label">Website chính</span>
+            <span class="endpoint-url">https://tungnh2-hpuni.id.vn</span>
+          </button>
+          <button type="button" class="endpoint-item" data-copy="https://api.tungnh2-hpuni.id.vn/api/v1/health">
+            <span class="endpoint-label">Backend API (dự kiến)</span>
+            <span class="endpoint-url">https://api.tungnh2-hpuni.id.vn/api/v1/health</span>
+          </button>
+          <button type="button" class="endpoint-item" data-copy="https://tungnh2-hpuni.id.vn/images/banner.svg">
+            <span class="endpoint-label">Tài nguyên ảnh mẫu</span>
+            <span class="endpoint-url">https://tungnh2-hpuni.id.vn/images/banner.svg</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3 Highlight Cards -->
+      <article class="card feature-card span-4">
+        <div class="feature-icon">⚡</div>
+        <h2>Tốc độ Edge CDN</h2>
+        <p>Tệp HTML, CSS, JS và ảnh tĩnh được phân phối toàn cầu qua Cloudflare Pages với độ trễ thấp.</p>
+      </article>
+
+      <article class="card feature-card span-4">
+        <div class="feature-icon">🔒</div>
+        <h2>Bảo mật HTTPS chuẩn</h2>
+        <p>Tự động cấp và gia hạn chứng chỉ SSL/TLS, sẵn sàng cho chế độ Full (Strict) và DNSSEC.</p>
+      </article>
+
+      <article class="card feature-card span-4">
+        <div class="feature-icon">📱</div>
+        <h2>Responsive Bento Grid</h2>
+        <p>Tự động co giãn mượt mà trên cả màn hình máy tính lẫn điện thoại, hỗ trợ chế độ Sáng/Tối.</p>
+      </article>
+
+      <!-- Static Asset Preview Card -->
+      <section id="assets" class="card asset-card span-12">
+        <div class="asset-copy">
+          <span class="eyebrow">KIỂM THỬ THƯ MỤC /IMAGES/</span>
+          <h2>Ảnh tĩnh hoạt động ngay sau khi deploy</h2>
+          <p>
+            Mọi tệp ảnh bạn đặt vào thư mục <code>A:\my-website\images\</code> sẽ tự động có đường dẫn trực tiếp dạng
+            <code>https://tungnh2-hpuni.id.vn/images/&lt;ten-file&gt;</code> khi tải lên Cloudflare Pages.
+          </p>
+        </div>
+        <div class="asset-preview">
+          <img src="./images/banner.svg" alt="Ảnh banner mẫu từ thư mục /images/" loading="lazy" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 tungnh2-hpuni.id.vn</span>
+      <span>Static HTML / CSS / Vanilla JS · Zero External CDN</span>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
